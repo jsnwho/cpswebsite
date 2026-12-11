@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node backend/server.js"
+    "test": "npm run build:cobol && node --test test/*.test.js",
+    "start": "node backend/server.js",
+    "build:cobol": "cobc -x -free -o cobol/order-calculator cobol/order-calculator.cob"
   },
   "repository": {
     "type": "git",
@@ -20,6 +21,7 @@
   },
   "homepage": "https://github.com/jsnwho/cpswebsite#readme",
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "multer": "^2.0.2"
   }
 }
